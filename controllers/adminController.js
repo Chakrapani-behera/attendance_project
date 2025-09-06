@@ -11,14 +11,14 @@ export const uploadStudentCSV = async (req, res) => {
       .on("end", async () => {
         for (const student of results) {
           await pool.query(
-  `INSERT INTO student (student_id, roll_no, student_name, class_id, phone_number) 
-   VALUES (?, ?, ?, ?, ?)
+  `INSERT INTO student (student_id, roll_no, student_name, class_id, phone_number,face_image_path) 
+   VALUES (?, ?, ?, ?, ?,?)
    ON DUPLICATE KEY UPDATE 
      roll_no = VALUES(roll_no),
      student_name = VALUES(student_name),
      class_id = VALUES(class_id),
      phone_number = VALUES(phone_number)`,
-  [student.student_id, student.roll_no, student.student_name, student.class_id || null, student.phone_number]
+  [student.student_id, student.roll_no, student.student_name, student.class_id || null, student.phone_number,student.face_image_path]
 )
         }
         res.json({ message: "Students uploaded successfully" });

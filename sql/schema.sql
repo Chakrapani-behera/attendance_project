@@ -15,7 +15,6 @@ create table student (
     class_id int,
 	phone_number VARCHAR(15),     
     face_image_path varchar(255),
-    face_encoding longtext,
     foreign key (class_id) references class_room(class_id)
 );
 
@@ -33,19 +32,43 @@ create table class_room (
     latitude decimal(11,8) not null,
     longitude decimal(10,8) not null
 );
+CREATE TABLE days (
+    day_id INT AUTO_INCREMENT PRIMARY KEY,
+    day_name VARCHAR(20) UNIQUE NOT NULL
+);
+INSERT INTO days (day_name)
+VALUES 
+('monday'), ('tuesday'), ('wednesday'),
+('thursday'), ('friday'), ('saturday');
+CREATE TABLE periods (
+    period_id INT AUTO_INCREMENT PRIMARY KEY,
+    period_number INT NOT NULL,
+    start_time TIME NOT NULL,
+    end_time TIME NOT NULL
+);
+INSERT INTO periods (period_number, start_time, end_time)
+VALUES 
+(1, '09:15:00', '10:15:00'),
+(2, '10:15:00', '11:15:00'),
+(3, '11:15:00', '12:15:00'),
+(4, '12:15:00', '13:15:00'),
+(5, '14:15:00', '15:15:00'),
+(6, '15:15:00', '16:15:00');
 
 -- TIMETABLE (each period with timings)
-create table timetable (
-    timetable_id int auto_increment primary key,
-    class_id int not null,
-    day_of_week enum('monday','tuesday','wednesday','thursday','friday','saturday') not null,
-    subject varchar(100) not null,
-    start_time time not null,
-    end_time time not null,
-    teacher_id int,
-    foreign key (class_id) references class_room(class_id),
-    foreign key (teacher_id) references teacher(teacher_id)
+CREATE TABLE timetable (
+    timetable_id INT AUTO_INCREMENT PRIMARY KEY,
+    class_id INT NOT NULL,
+    day_id INT NOT NULL,
+    period_id INT NOT NULL,
+    subject VARCHAR(100) NOT NULL,
+    teacher_id INT,
+    FOREIGN KEY (class_id) REFERENCES class_room(class_id),
+    FOREIGN KEY (day_id) REFERENCES days(day_id),
+    FOREIGN KEY (period_id) REFERENCES periods(period_id),
+    FOREIGN KEY (teacher_id) REFERENCES teacher(teacher_id)
 );
+
 
 -- ATTENDANCE TABLE (per student, per subject, per day/period)
 create table student_attendance (
@@ -68,8 +91,6 @@ create table student_goals (
 );
 INSERT INTO class_room (class_name, latitude, longitude)
 VALUES ('CSE-A', 20.296059, 85.824539);
-insert into teacher(teacher_name,email)
-values('srilakshmi','srilakshmi@example.com');
 drop database attendance;
 select * from class_room;
 select * from student;
