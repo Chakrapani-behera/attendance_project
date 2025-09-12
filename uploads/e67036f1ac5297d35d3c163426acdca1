@@ -1,0 +1,6 @@
+student_id,roll_no,student_name,class_id,email,phone_number,face_image_path
+N220008,1,chakrapani behera,1,n220008@rguktn.ac.in,9876543210,/home/chintu/Documents/Attendance/chakrapani.jpeg
+N220525,2,Digambar baditya,1,n220525@rguktn.ac.in,9123456780,/home/chintu/Documents/Attendance/digambar.jpeg
+N220966,3,bitra vara prasad,1,n220966@rguktn.ac.in,9988776655,/home/chintu/Documents/Attendance/varaprasad.jpeg
+N220871,4,marali sreedhar,1,n220871@rguktn.ac.in,9871122334,/home/chintu/Documents/Attendance/sreedhar.jpeg
+N220906,5,panduru sairaj,1,n220906@rguktn.ac.in,9122334455,/home/chintu/Documents/Attendance/sairaj.jpeg

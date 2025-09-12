@@ -1,5 +1,7 @@
 import express from "express";
-import { markTeacherAttendance } from "../controllers/teacherController.js";
+import { viewClassAttendance, getClasses, getSubjects } from "../controllers/teacherController.js";
 const router = express.Router();
-router.post("/mark-attendance", markTeacherAttendance);
+router.get("/classes", getClasses);
+router.get("/subjects", getSubjects);
+router.post("/view-attendance", viewClassAttendance);
 export default router;

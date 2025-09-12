@@ -13,24 +13,22 @@ export const uploadStudentCSV = async (req, res) => {
         try {
           for (const student of results) {
             await pool.query(
-              `INSERT INTO student (student_id, roll_no, student_name, class_id, phone_number, gmail, department, face_image_path) 
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+              `INSERT INTO student (student_id, roll_no, student_name, class_id,email,phone_number, face_image_path) 
+               VALUES (?, ?, ?, ?, ?, ?, ?)
                ON DUPLICATE KEY UPDATE 
                  roll_no = VALUES(roll_no),
                  student_name = VALUES(student_name),
                  class_id = VALUES(class_id),
-                 phone_number = VALUES(phone_number),
-                 gmail = VALUES(gmail),
-                 department = VALUES(department),
+                 email = VALUES(email),
+                phone_number = VALUES(phone_number),
                  face_image_path = VALUES(face_image_path)`,
               [
                 student.student_id,
                 student.roll_no,
                 student.student_name,
                 student.class_id || null,
+                student.email,
                 student.phone_number,
-                student.gmail,
-                student.department,
                 student.face_image_path
               ]
             );
@@ -91,7 +89,6 @@ export const uploadTimetableCSV = async (req, res) => {
     res.status(500).json({ error: "Error uploading timetable." });
   }
 };
-
 export const uploadTeacherCSV = async (req, res) => {
   try {
     const results = [];
@@ -99,16 +96,16 @@ export const uploadTeacherCSV = async (req, res) => {
       .pipe(csvParser())
       .on("data", (row) => results.push(row))
       .on("end", async () => {
-        for (const teacher of results) {
-          await pool.query(
-            `INSERT INTO teacher (teacher_name, email) 
-             VALUES (?, ?)
+        await Promise.all(results.map(teacher =>
+          pool.query(
+            `INSERT INTO teacher (teacher_id, teacher_name, email)
+             VALUES (?, ?, ?)
              ON DUPLICATE KEY UPDATE 
                teacher_name = VALUES(teacher_name),
                email = VALUES(email)`,
-            [teacher.teacher_name, teacher.email]
-          );
-        }
+            [teacher.teacher_id, teacher.teacher_name, teacher.email]
+          )
+        ));
         res.json({ message: "Teachers uploaded successfully" });
       });
   } catch (error) {
@@ -116,4 +113,5 @@ export const uploadTeacherCSV = async (req, res) => {
     res.status(500).json({ error: "Error uploading teachers" });
   }
 };
+
 
